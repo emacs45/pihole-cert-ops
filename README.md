@@ -1,39 +1,24 @@
-# Homelab
+# Pi-hole Certificate Ops
 
-Dieses Repo haelt wiederholbare Konfiguration und Runbooks fuer das Homelab.
-Secrets, private Keys und ausgestellte Zertifikate gehoeren nicht ins Git.
+Operational notes and small helpers for managing the Pi-hole TLS certificate at `pihole.int.emxlab.dev`.
 
-## Pi-hole Zertifikat
+The setup uses `acme.sh`, Let's Encrypt, Cloudflare DNS-01 validation, and nginx.
 
-Der Pi-hole Host nutzt:
+## Contents
 
-- `acme.sh` fuer Let's Encrypt
-- Cloudflare DNS-01 Challenge (`dns_cf`)
-- nginx als TLS-Endpunkt
-- Domain: `pihole.int.emxlab.dev`
+- `docs/pihole-cert-renewal.md` - renewal and troubleshooting runbook
+- `scripts/check-pihole-cert.sh` - inspect the certificate served by nginx
+- `scripts/renew-pihole-cert.sh` - force renewal and reinstall the certificate
+- `cron/acme-sh.cron.example` - acme.sh cron entry with logging
+- `nginx/pihole.nginx.conf` - nginx TLS snippet
+- `terraform/cloudflare-acme-token.tf.example` - Cloudflare token policy example
 
-Die wichtigsten Dateien:
+## Do Not Commit
 
-- `docs/pihole-cert-renewal.md` - Runbook fuer Fehleranalyse und Erneuerung
-- `scripts/check-pihole-cert.sh` - prueft das von nginx ausgelieferte Zertifikat
-- `scripts/renew-pihole-cert.sh` - manuelle Erneuerung mit Cloudflare DNS
-- `nginx/pihole.nginx.conf` - Beispiel fuer den nginx TLS-Server
-- `cron/acme-sh.cron.example` - Cronjob mit Logging
-- `terraform/cloudflare-acme-token.tf.example` - Beispiel fuer Token-Rechte
-
-## Grundregel
-
-Ins Repo gehoeren nur Dinge, die man gefahrlos teilen kann:
-
-- Konfigurationsbeispiele
-- Scripts ohne echte Tokens
-- Dokumentation
-- Terraform-Beispiele ohne State und ohne Token-Werte
-
-Nicht ins Repo:
-
+- Cloudflare API tokens
+- private keys
+- issued certificates
 - `/root/.acme.sh/account.conf`
-- `/root/.acme.sh/*/*.key`
-- `/etc/nginx/ssl/*.key`
-- Cloudflare API Tokens
-- Terraform State
+- Terraform state or `.tfvars` files
+
+Use `.env.example` as a reference only. Keep real values on the target host or in a secret store.
