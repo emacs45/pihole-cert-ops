@@ -1,0 +1,29 @@
+# Example only. Do not commit Terraform state or token secrets.
+#
+# This token lets acme.sh create and remove DNS-01 TXT records for
+# pihole.int.emxlab.dev in the Cloudflare zone emxlab.dev.
+
+resource "cloudflare_account_token" "acme_dns_emxlab_dev" {
+  account_id = "f4cda92c2e759995f4856299b8f27066"
+  name       = "acme.sh DNS edit for emxlab.dev"
+
+  policies = [{
+    effect = "allow"
+
+    permission_groups = [
+      {
+        # Zone - DNS - Edit
+        id = "4755a26eedb94da69e1066d98aa820be"
+      },
+      {
+        # Zone - Zone - Read
+        # Replace with the current Cloudflare permission group ID if different.
+        id = "REPLACE_WITH_ZONE_READ_PERMISSION_GROUP_ID"
+      }
+    ]
+
+    resources = jsonencode({
+      "com.cloudflare.api.account.zone.1311aa5bc962466c222adef0dd9a469f" = "*"
+    })
+  }]
+}

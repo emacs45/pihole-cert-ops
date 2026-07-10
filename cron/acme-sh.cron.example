@@ -1,0 +1,4 @@
+# acme.sh renewal with logging.
+# Install/edit on the Pi with: crontab -e
+
+22 10 * * * "/root/.acme.sh"/acme.sh --cron --home "/root/.acme.sh" --log >> /var/log/acme.sh-cron.log 2>&1
